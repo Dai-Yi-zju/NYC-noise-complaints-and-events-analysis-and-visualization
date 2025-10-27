@@ -3,8 +3,8 @@
 
 * **Team members**:
   * Contact person: TODO@andrew.cmu.edu
-  * TODO@andrew.cmu.edu
-  * TODO@andrew.cmu.edu
+  * yutengz@andrew.cmu.edu
+  * yidai@andrew.cmu.edu
   * TODO@andrew.cmu.edu
 
 ## Work distribution
