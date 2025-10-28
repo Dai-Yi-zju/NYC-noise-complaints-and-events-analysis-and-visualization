@@ -1,13 +1,21 @@
 # Final Project Proposal
 
-**GitHub Repo URL**: TODO
+**Requirements**
 
 A short summary (3-4 paragraphs, about one page) of the data science problem you are addressing and what your solution will address. Feel free to include a figure or sketch to illustrate your project.
 
 Each group should submit the URL pointing to this document on your github repo.
 
+**GitHub Repo URL**
+
+https://github.com/CMU-IDS-Fall-2025/final-project-f25-team666/blob/main/Proposal.md
+
+**Group Members**
+
+Junjie Huang, Yuteng Zhang, Yi Dai and Yuhang Zeng
 
 **Problem description**
+
 In this project, we want to explore the patterns of NYC noise complaints and the relationship between them and city events. The specific probelms to be addressed include: 
 
 1. What's the distribution of noise complaints within a day?
@@ -19,10 +27,12 @@ In this project, we want to explore the patterns of NYC noise complaints and the
 
 
 **Main Datasets**
+
 We will use two datasets: ([NYC 311 Service Requests](https://data.cityofnewyork.us/Social-Services/311-Noise-Complaints/p5f6-bkga/about_data)) as the main dataset and 
-([NYC Permitted Event Information - Historical](https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information-Historical/bkfu-528j/about_data)) as the augmented dataset. The main dataset contains the complaint type, incident address, street and time. It can be used to answer problems 1-4. The augmented dataset includes event name, time, event type and location information. The two datasets combined can be used to answer problems 5-6.
+([NYC Permitted Event Information - Historical](https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information-Historical/bkfu-528j/about_data)) as the augmented dataset. The main dataset contains 7.83M rows and 39 columns, including the complaint type, incident address, street and time. It can be used to answer problems 1-4. The augmented dataset contains 31.8M rows and 12 columns, including event name, time, event type and location information. The two datasets combined can be used to answer problems 5-6.
 
 **Proposed Solution**
+
 Firstly, we will clean and preprocess [NYC 311 Service Requests](https://data.cityofnewyork.us/Social-Services/311-Noise-Complaints/p5f6-bkga/about_data): filtering and extracting some relevant columns, like complaint types, timestamps, complaint locations,latitude, longtitude and so on. Then we will implement exploratory data analysis to visualize temporal and spatial distributions, such as hourly distributions of noise complaints, weekday-weekend difference of the frequency of noise complaints and location cluster of noise complaints. Meanwhile, As for [NYC Permitted Event Information - Historical](https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information-Historical/bkfu-528j/about_data), we will filter and extract event type, start and end dates, and event location. Then, through comparing the distance and time window of city events and noise complaints, we can identify overlapping cases of city events and noise complaints. Moreover, we can also explore spatial noise and events hotspots across neighborhoods through dynamic heatmaps and trend plots.
 
 To extend our analysis, we will implement machine learning and statistical models to explore deeper data patterns. Clustering models, like K-Means, will be used to identify high-noise-complaint and high-event-frequency communities and latent relationships between events and noise complaints. And we can use PCA or UMAP for dimensionality reduction to help visualize similarities of noise  complaints among different communities and time. Finally, we can build a Streamlit dashboard and a written report. In the dashboard and report, We expect to illustrate temporal and spatial distribution patterns of NYC noise complaints, quantify the effect of permitted events on complaint frequency, reveal community and time level differencts in noise complaints through clustering and dimensionality reduction and accordingly provide meaningful insights for city planners and nearby residents on managing urban sound environments and assigning city events reasonably.
