@@ -2,10 +2,10 @@
 # CMU Interactive Data Science Final Project
 
 * **Team members**:
-  * Contact person: TODO@andrew.cmu.edu
+  * Contact person: yuhangze@andrew.cmu.edu
   * yutengz@andrew.cmu.edu
   * yidai@andrew.cmu.edu
-  * TODO@andrew.cmu.edu
+  * junjiehu@andrew.cmu.edu
 
 ## Work distribution
 
@@ -15,7 +15,7 @@ Update towards the end of the project.
 
 ### Proposal
 
-- [ ] A completed [proposal](Proposal.md). Each student should submit the URL that points to this file in their github repo on Canvas.
+- [Finished] A completed [proposal](Proposal.md). Each student should submit the URL that points to this file in their github repo on Canvas.
 
 ### Sketches
 
