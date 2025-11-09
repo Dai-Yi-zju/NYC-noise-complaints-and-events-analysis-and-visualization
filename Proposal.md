@@ -59,9 +59,11 @@ Below are some screenshots of explored data:
 The Dataframe of noise and event data:
 <img src="img/noise%20and%20event%20dataframe.png" width="40%">
 
+
 Some simple visualizaions of noise dataset:
 <img src="img/example%20visualization%20of%20noise.png" width="40%">
   
+
 Some simple visualizaions of event dataset:
 <img src="img/example%20visualization%20of%20event.png" width="40%">
 
