@@ -14,6 +14,8 @@ https://github.com/CMU-IDS-Fall-2025/final-project-f25-team666/blob/main/Proposa
 
 Junjie Huang, Yuteng Zhang, Yi Dai and Yuhang Zeng
 
+## Step 1: Project Proposal
+
 **Problem description**
 
 In this project, we want to explore the patterns of NYC noise complaints and the relationship between them and city events. The specific probelms to be addressed include: 
@@ -33,6 +35,25 @@ We will use two datasets: ([NYC 311 Service Requests](https://data.cityofnewyork
 
 **Proposed Solution**
 
-Firstly, we will clean and preprocess [NYC 311 Service Requests](https://data.cityofnewyork.us/Social-Services/311-Noise-Complaints/p5f6-bkga/about_data): filtering and extracting some relevant columns, like complaint types, timestamps, complaint locations,latitude, longtitude and so on. Then we will implement exploratory data analysis to visualize temporal and spatial distributions, such as hourly distributions of noise complaints, weekday-weekend difference of the frequency of noise complaints and location cluster of noise complaints. Meanwhile, As for [NYC Permitted Event Information - Historical](https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information-Historical/bkfu-528j/about_data), we will filter and extract event type, start and end dates, and event location. Then, through comparing the distance and time window of city events and noise complaints, we can identify overlapping cases of city events and noise complaints. Moreover, we can also explore spatial noise and events hotspots across neighborhoods through dynamic heatmaps and trend plots.
+Firstly, we will clean and preprocess [NYC 311 Service Requests (Noise Complaints)](https://data.cityofnewyork.us/Social-Services/311-Noise-Complaints/p5f6-bkga/about_data): filtering and extracting some relevant columns, like complaint types, timestamps, complaint locations,latitude, longtitude and so on. Then we will implement exploratory data analysis to visualize temporal and spatial distributions, such as hourly distributions of noise complaints, weekday-weekend difference of the frequency of noise complaints and location cluster of noise complaints. Meanwhile, As for [NYC Permitted Event Information - Historical](https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information-Historical/bkfu-528j/about_data), we will filter and extract event type, start and end dates, and event location. Then, through comparing the distance and time window of city events and noise complaints, we can identify overlapping cases of city events and noise complaints. Moreover, we can also explore spatial noise and events hotspots across neighborhoods through dynamic heatmaps and trend plots.
 
 To extend our analysis, we will implement machine learning and statistical models to explore deeper data patterns. Clustering models, like K-Means, will be used to identify high-noise-complaint and high-event-frequency communities and latent relationships between events and noise complaints. And we can use PCA or UMAP for dimensionality reduction to help visualize similarities of noise  complaints among different communities and time. Finally, we can build a Streamlit dashboard and a written report. In the dashboard and report, We expect to illustrate temporal and spatial distribution patterns of NYC noise complaints, quantify the effect of permitted events on complaint frequency, reveal community and time level differencts in noise complaints through clustering and dimensionality reduction and accordingly provide meaningful insights for city planners and nearby residents on managing urban sound environments and assigning city events reasonably.
+
+
+## Step 2: Sketches and Data Analysis
+
+**Data Processing**
+
+Our datasets [NYC 311 Noise Complaints](https://data.cityofnewyork.us/Social-Services/311-Noise-Complaints/p5f6-bkga/about_data)(noise dataset) and  [NYC Permitted Event Information - Historical](https://data.cityofnewyork.us/City-Government/NYC-Permitted-Event-Information-Historical/bkfu-528j/about_data)(event dataset) have large file sizes. The total file size is around 20 GB. We will need to do substantial data cleanup.
+
+First, the noise dataset contains 7.86 million rows and 39 columns. We will keeps important columns such `Complaint Type`, `Created Date`, `Incident Zip`, `Street Name`, `Latitude`, and `Longitude`. And we will drop unnecessary columns such as `Agency`, `Resolution Description`, and some columns that provide repeated information. Then, we will drop the `na` values in the important rows. Finally, we will save the cleaned data to `.parquet` file for later use.
+
+Second, the event dataset contains 32.0 million rows and 12 columns. Similarly, we will drop irrelevant columns `Community Board` and `Police Precinct`. The rows with missing values will be dropped. Also, to make the event dataset consistent with the noise dataset, we will filter events: `Start Date/Time` > min value of start time of the noise dataset, and `End Date/Time` < max value of end time of the noise dataset.
+
+Below are some screenshots of explored data:
+
+![dataframe](img/noise%20and%20event%20dataframe.png)
+![simple noise visual](img/example%20visualization%20of%20noise.png)
+![simple event visual](img/example%20visualization%20of%20event.png)
+
+**System Design**
