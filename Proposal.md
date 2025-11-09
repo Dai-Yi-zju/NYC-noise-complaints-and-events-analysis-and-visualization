@@ -56,11 +56,13 @@ Below are some screenshots of explored data:
 ![simple noise visual](img/example%20visualization%20of%20noise.png)
 ![simple event visual](img/example%20visualization%20of%20event.png) -->
 
-<p align="center">
-  <img src="img/noise%20and%20event%20dataframe.png" width="40%">
-  <img src="img/example%20visualization%20of%20noise.png" width="40%">
-  <img src="img/example%20visualization%20of%20event.png" width="40%">
-</p>
+<img src="img/noise%20and%20event%20dataframe.png" width="40%">
+
+
+<img src="img/example%20visualization%20of%20noise.png" width="40%">
+  
+
+<img src="img/example%20visualization%20of%20event.png" width="40%">
 
 
 **System Design**
