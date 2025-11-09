@@ -52,7 +52,7 @@ Second, the event dataset contains 32.0 million rows and 12 columns. Similarly, 
 
 Below are some screenshots of explored data:
 
-![dataframe](img/noise%20and%20event%20dataframe.png)
+![dataframe](img/noise%20and%20event%20dataframe.png|50%)
 ![simple noise visual](img/example%20visualization%20of%20noise.png)
 ![simple event visual](img/example%20visualization%20of%20event.png)
 
