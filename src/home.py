@@ -13,3 +13,4 @@ df_event = pd.read_parquet("data/event.parquet")
 st.write("Event Data Sample:")
 st.dataframe(df_event.head())
 
+# streamlit run src/home.py
