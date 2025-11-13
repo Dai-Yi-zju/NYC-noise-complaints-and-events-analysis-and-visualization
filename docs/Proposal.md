@@ -58,17 +58,17 @@ Below are some screenshots of explored data:
 
 The Dataframe of noise and event data:
 
-<img src="img/noise%20and%20event%20dataframe.png" width="40%">
+<img src="../img/noise%20and%20event%20dataframe.png" width="40%">
 
 
 Some simple visualizaions of noise dataset:
 
-<img src="img/example%20visualization%20of%20noise.png" width="40%">
+<img src="../img/example%20visualization%20of%20noise.png" width="40%">
   
 
 Some simple visualizaions of event dataset:
 
-<img src="img/example%20visualization%20of%20event.png" width="40%">
+<img src="../img/example%20visualization%20of%20event.png" width="40%">
 
 
 **System Design**
@@ -80,28 +80,28 @@ Some simple visualizaions of event dataset:
 **Date and Hour Filters**  
 Users can interactively select a date range and hour range. All visualizations dynamically update based on these filters.
 
-![Time Filter](img/temporal_distribution/time_filter.png)
+![Time Filter](../img/temporal_distribution/time_filter.png)
 
 **Hourly Trend (Area Chart)**  
 A smooth area chart shows the volume of noise complaints across 24 hours.  
 This highlights high-activity periods such as late-night peaks.
 
-![Hourly Trend](img/temporal_distribution/day_dist.png)
+![Hourly Trend](../img/temporal_distribution/day_dist.png)
 
 **Weekday vs Weekend (Donut Chart)**  
 A donut chart compares the complaint proportions between weekdays and weekends.
 
-![Weekday vs Weekend](img/temporal_distribution/weekday_weekend.png)
+![Weekday vs Weekend](../img/temporal_distribution/weekday_weekend.png)
 
 **Day of Week Pattern (Bar Chart)**  
 A bar chart shows complaint frequency across Monday to Sunday.
 
-![Day of Week](img/temporal_distribution/week_dist.png)
+![Day of Week](../img/temporal_distribution/week_dist.png)
 
 **Monthly Trend (Line Chart)**  
 A line chart shows the monthly trend of noise complaints over the year.
 
-![Monthly Trend](img/temporal_distribution/month_dist.png)
+![Monthly Trend](../img/temporal_distribution/month_dist.png)
 
 **Unified Visual Style**  
 All charts use a consistent color palette for aesthetic coherence and readability.
