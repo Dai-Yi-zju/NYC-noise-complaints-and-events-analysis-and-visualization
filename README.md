@@ -19,7 +19,7 @@ Update towards the end of the project.
 
 ### Sketches
 
-- [ ] Develop sketches/prototype of your project.
+- [Finished] Develop sketches/prototype of your project. Details of the data cleaning and sketches techniques are also recorded in the proposal.
 
 ### Final deliverables
 
