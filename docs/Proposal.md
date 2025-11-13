@@ -118,3 +118,19 @@ All charts use a consistent color palette for aesthetic coherence and readabilit
 #### 3.Event Analysis
 
 *TODO*
+
+---
+
+## How to run the prototype
+
+1. Create a fresh Python 3.10+ environment and install the packages:
+   ```
+   pip install -r requirements.txt
+   ```
+2. Make sure the cleaned parquet files stay in the `data/` folder (it is already ignored by git).
+3. From the repo root, start the Streamlit app:
+   ```
+   streamlit run src/home.py
+   ```
+4. Streamlit exposes the multi-page dashboard. Use the sidebar to open the temporal, spatial, or events sketches.
+5. Stop the server with `Ctrl+C` when you finish.
