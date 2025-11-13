@@ -103,15 +103,35 @@ A line chart shows the monthly trend of noise complaints over the year.
 
 ![Monthly Trend](../img/temporal_distribution/month_dist.png)
 
-**Unified Visual Style**  
-All charts use a consistent color palette for aesthetic coherence and readability.
-
-
 ---
 
 #### 2.Spatial Distribution
 
-*TODO*
+#### 🗺️ Spatial Distribution (Yuhang Zeng)
+
+**Date and Complaint Filters**  
+Users can interactively select a date range and filter ZIP codes by the number of complaints. The map and all visualizations dynamically update based on these filters.
+
+**ZIP Code Hotspot Map**  
+An interactive map shows NYC 311 noise complaints aggregated by ZIP code. Each point represents a ZIP code centroid, with size indicating the volume of complaints. This helps identify high-noise communities across the city.
+
+![ZIP Code Map](../img/spacial_distribution/map.png)
+
+**Top ZIP Hot Spots (Bar Chart)**  
+A horizontal bar chart displays the top 10 ZIP codes with the most noise complaints. This highlights the busiest neighborhoods for noise-related issues.
+
+![Top ZIP Hot Spots](../img/spacial_distribution/top_zip_hot_spots.png)
+
+**Borough Share (Donut Chart)**  
+A donut chart compares the complaint proportions across different NYC boroughs, revealing which boroughs experience the most noise complaints.
+
+![Borough Share](../img/spacial_distribution/borough_share.png)
+
+**Most Reported Streets (Bar Chart)**  
+A bar chart shows the top 10 streets with the highest number of noise complaints, helping identify specific high-noise streets within neighborhoods.
+
+![Most Reported Streets](../img/spacial_distribution/most_reported_street.png)
+
 
 ---
 
