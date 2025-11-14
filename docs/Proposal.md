@@ -137,7 +137,13 @@ A bar chart shows the top 10 streets with the highest number of noise complaints
 
 #### 3.Event Analysis
 
-*TODO*
+#### Event Analysis (Yi Dai)
+
+**Event Type Distribution and Start Time Pattern**
+This distribution displays the top event types by frequency and examines event start hours. There are many permitted activities such as Farmers Market, Block Party and Sidewalk Sale. The strongest spike occurs around 8-10 AM and some smaller clusters appear around 6-7 AM and 11AM-12PM.
+
+![Event Type Distribution and Start Time Pattern](../img/event/example_visualization_of_event.png)
+
 
 ---
 
