@@ -9,7 +9,11 @@
 
 ## Work distribution
 
-Update towards the end of the project.
+* **Contributions**:
+  * yuhangze@andrew.cmu.edu: 
+  * yutengz@andrew.cmu.edu: 
+  * yidai@andrew.cmu.edu: 
+  * junjiehu@andrew.cmu.edu: 
 
 ## Deliverables
 
@@ -19,7 +23,7 @@ Update towards the end of the project.
 
 ### Sketches
 
-- [Finished] Develop sketches/prototype of your project. Details of the data cleaning and sketches techniques are also recorded in the proposal.
+- [Finished] Develop [sketches/prototype](docs/Proposal.md) of your project. Details of the data cleaning and sketches techniques are also recorded in the proposal.
 
 ### Final deliverables
 
