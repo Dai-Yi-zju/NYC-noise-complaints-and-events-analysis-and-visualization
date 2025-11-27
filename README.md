@@ -1,5 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/WZGdEFYL)
-# CMU Interactive Data Science Final Project
+# Temporal and Spatial Interactions Between NYC Noise Complaints and City Events
 
 * **Team members**:
   * Contact person: yuhangze@andrew.cmu.edu
