@@ -23,7 +23,7 @@
 
 ### Sketches
 
-- [Finished] Develop [sketches/prototype](docs/Proposal.md) of your project. Details of the data cleaning and sketches techniques are also recorded in the proposal.
+- [Finished] Develop [sketches/prototype](docs/Proposal.md#step-2-sketches-and-data-analysis) of your project. Details of the data cleaning and sketches techniques are also recorded in the proposal.
 
 ### Final deliverables
 
