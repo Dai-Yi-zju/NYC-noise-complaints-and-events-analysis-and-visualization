@@ -4,6 +4,29 @@ import numpy as np
 import altair as alt
 import os
 
+st.title("📣 NYC Noise Complaints Explorer")
+
+st.markdown("""
+<div style="font-size:17px; line-height:1.6">
+
+Welcome to our interactive dashboard that explores **New York City’s noise environment**.  
+This project combines two public datasets:
+
+- **🌆 NYC 311 Noise Complaints**: 7.8 million records of noise-related service requests  
+- **🎪 NYC Permitted Events**: 32 million records of public events across the city  
+
+By aligning complaint times, event schedules, and NYC's geographic data, we investigate:
+
+- **When** noise complaints peak (hourly, weekly, monthly patterns)  
+- **Where** noise hotspots occur across ZIP codes and neighborhoods  
+- **Which types of city events** (e.g., film shoots, block parties, festivals) are associated with increased noise activity  
+
+Our dashboard provides clean and interactive visualizations that reveal the **temporal trends**,  
+**spatial distributions**, and **event–noise interactions** shaping NYC's soundscape.
+
+Below is a brief overview of the datasets used in this project. Use the sidebar to begin exploring each analysis module.  
+</div>
+""", unsafe_allow_html=True)
 
 if not os.path.exists("data/daily_event_noise.parquet"):
     df_daily = pd.read_parquet("https://drive.google.com/uc?export=download&id=1_pJ-kl7MXeIBRFE02leC3RHP0ljbfmy8")
@@ -24,18 +47,14 @@ else:
     df_event = pd.read_parquet("data/event.parquet")
 
 
-
-
-st.header("Data Samples")
-
+st.markdown("---")
 df_noise = pd.read_parquet("data/noise.parquet")
-st.write("Noise Data Sample:")
+st.write("NYC 311 Noise Complaints Data Sample:")
 st.dataframe(df_noise.head())
 
 df_event = pd.read_parquet("data/event.parquet")
-st.write("Event Data Sample:")
+st.write("NYC Permitted Events Data Sample:")
 st.dataframe(df_event.head())
 
-"""
-streamlit run src/home.py
-"""
+# streamlit run src/home.py
+

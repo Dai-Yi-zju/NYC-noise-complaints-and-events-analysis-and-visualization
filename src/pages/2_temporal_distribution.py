@@ -3,35 +3,54 @@ import pandas as pd
 import altair as alt
 from datetime import date, timedelta
 
-st.header("🎧 Temporal Distribution of Noise Complaints")
+BRIGHT_BLUE = "#00BFFF"
+BRIGHT_ORANGE = "#FF8C00"
+
+st.header("📅 Temporal Distribution of Noise Complaints")
 
 df = pd.read_parquet("data/noise.parquet", columns=["Created Date"])
 df["Created Date"] = pd.to_datetime(df["Created Date"], errors="coerce")
 df = df.dropna(subset=["Created Date"]).copy()
 
-# Date filter (default = latest 1 year)
+st.markdown("---")
+st.subheader("🔎 Filter Records")
 min_d = df["Created Date"].dt.date.min()
 max_d = df["Created Date"].dt.date.max()
 today = date.today()
 if max_d > today:
     max_d = today
 default_start = max(min_d, max_d - timedelta(days=365))
-selected = st.date_input("📅 Date range", (default_start, max_d), min_value=min_d, max_value=max_d)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    selected = st.date_input(
+        "Date range",
+        (default_start, max_d),
+        min_value=min_d,
+        max_value=max_d,
+    )
+
+with col2:
+    hour_min, hour_max = st.slider(
+        "Hour range (optional)",
+        0,
+        23,
+        (0, 23),
+        help="Limit analysis to certain hours of the day",
+    )
+
 if isinstance(selected, tuple) and len(selected) == 2:
     start_d, end_d = selected
 else:
     start_d = end_d = selected
-
-hour_min, hour_max = st.slider(
-    "⏰ Hour range (optional)", 0, 23, (0, 23),
-    help="Limit analysis to certain hours of the day"
-)
 
 # Filter data based on user input
 fdf = df[
     (df["Created Date"].dt.date >= start_d) &
     (df["Created Date"].dt.date <= end_d)
 ].copy()
+
 fdf["hour"] = fdf["Created Date"].dt.hour
 fdf = fdf[(fdf["hour"] >= hour_min) & (fdf["hour"] <= hour_max)].copy()
 
@@ -45,13 +64,14 @@ if fdf.empty:
     st.warning("No data in selected range.")
     st.stop()
 
+st.markdown("---")
 # ==================== Hourly Trend ====================
 st.subheader("1️⃣ Hourly Trend of Complaints")
 hourly_counts = fdf.groupby("hour", as_index=False).size().rename(columns={"size": "count"})
 
 hour_chart = (
     alt.Chart(hourly_counts)
-    .mark_area(interpolate="monotone", color="#1f77b4", opacity=0.7)
+    .mark_area(interpolate="monotone", color=BRIGHT_BLUE, opacity=0.6)
     .encode(
         x=alt.X("hour:O", title="Hour of Day"),
         y=alt.Y("count:Q", title="Number of Complaints"),
@@ -75,7 +95,10 @@ pie_chart = (
         color=alt.Color(
             "Day Type:N",
             title="Day Type",
-            scale=alt.Scale(domain=["Weekday", "Weekend"], range=["#1f77b4", "#ff7f0e"])
+            scale=alt.Scale(
+                domain=["Weekday", "Weekend"],
+                range=[BRIGHT_BLUE, BRIGHT_ORANGE]
+            )
         ),
         tooltip=["Day Type", "count"]
     )
@@ -96,7 +119,7 @@ dow_counts["dow_name"] = pd.Categorical(dow_counts["dow_name"], categories=dow_o
 
 dow_chart = (
     alt.Chart(dow_counts)
-    .mark_bar(color="#1f77b4")
+    .mark_bar(color=BRIGHT_BLUE)
     .encode(
         x=alt.X("dow_name:N", sort=dow_order, title="Day of Week"),
         y=alt.Y("count:Q", title="Number of Complaints"),
@@ -114,15 +137,32 @@ monthly_counts = (
     .rename(columns={"size": "count"})
     .sort_values("month_num")
 )
+
 month_chart = (
     alt.Chart(monthly_counts)
-    .mark_line(point=alt.OverlayMarkDef(color="#1f77b4", size=50), color="#ff7f0e", interpolate="monotone")
+    .mark_line(
+        color=BRIGHT_ORANGE,
+        interpolate="monotone"
+    )
     .encode(
         x=alt.X("month:N", sort=list(monthly_counts["month"]), title="Month"),
         y=alt.Y("count:Q", title="Number of Complaints"),
         tooltip=["month", "count"]
     )
-    .interactive()
     .properties(width=700, height=320)
 )
-st.altair_chart(month_chart, use_container_width=True)
+
+points = (
+    alt.Chart(monthly_counts)
+    .mark_point(
+        color=BRIGHT_BLUE,
+        size=70
+    )
+    .encode(
+        x=alt.X("month:N", sort=list(monthly_counts["month"])),
+        y="count:Q",
+        tooltip=["month", "count"]
+    )
+)
+
+st.altair_chart(month_chart + points, use_container_width=True)
