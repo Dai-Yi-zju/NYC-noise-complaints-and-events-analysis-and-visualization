@@ -20,6 +20,11 @@ We all contributed equally to the proposal writing, final report writing and vid
 ## Summary and Abstract
 This project explores how noise complaints in New York City relate to the city’s many permitted public events. Using two datasets, NYC 311 Noise Complaints and NYC Permitted Events, we analyze when and where noise occurs, as well as whether events contribute to increased noise levels. Our dashboard allows users to examine temporal patterns, spatial hotspots, the factors influencing noise complaints, and micro-level relationships between events and complaints. Through this combined approach, the project aims to reveal meaningful patterns in NYC’s noise landscape and offer insights that can support better noise regulation. At the end, this project includes a predictive model to forecast noise complaint counts based on temporal features.
 
+To run the project, please follow these steps:
+1. Clone the repository to your local machine: `git clone https://github.com/CMU-IDS-Fall-2025/final-project-f25-team666.git`.
+2. Install the required packages: `pip install -r requirements.txt`.
+3. Run the Streamlit app using the command: `streamlit run app.py`.
+
 
 ## Deliverables
 
@@ -33,6 +38,6 @@ This project explores how noise complaints in New York City relate to the city�
 
 ### Final deliverables
 
-- [Finished] All code for the project should be in the repo.
+- [Finished] All code for the project should be in the repo. 
 - [ ] A detailed [project report](docs/Report.md).  Each student should submit the URL that points to this file in their github repo on Canvas.
 - [ ] A 5 minute video demonstration.  Upload the video to this github repo and link to it from your report.
