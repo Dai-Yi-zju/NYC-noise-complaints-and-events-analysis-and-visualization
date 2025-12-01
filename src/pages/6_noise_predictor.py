@@ -165,5 +165,3 @@ line_pred = (
 )
 
 st.altair_chart(band_ci + line_pred, use_container_width=True)
-
-st.caption("This model uses log-linear regression with seasonality and weekday effects for robust forecasting.")

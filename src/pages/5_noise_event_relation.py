@@ -6,12 +6,13 @@ import altair as alt
 BRIGHT_BLUE = "#00BFFF"
 BRIGHT_ORANGE = "#FF8C00"
 
-st.header("🧩 Relationship Between Noise Complaints and Events")
+st.header("🧩 Temporal Relationship Between Noise Complaints and Events")
 
-st.markdown("""
-This page investigates whether **NYC 311 noise complaints** and **permitted events**
-tend to cluster in the **same locations**.
-
+st.markdown(
+"""
+From the previous analyses, we observed that the number of **NYC permitted events** don't appear to influence the number of **311 noise complaints**.
+This page investigates whether this is True on a **spatial level**. 
+            
 We:
 - Aggregate both datasets onto small **lat/lon grid cells**
 - Count how many **noise complaints** and **events** fall into each cell
@@ -258,10 +259,10 @@ else:
 
         st.altair_chart(scatter, use_container_width=True)
 
-        st.markdown("""
-If the points tend to rise from **bottom-left** to **top-right** and the correlation is positive,  
-it suggests that areas with more **events** also tend to have more **noise complaints**.
+#         st.markdown("""
+# If the points tend to rise from **bottom-left** to **top-right** and the correlation is positive,  
+# it suggests that areas with more **events** also tend to have more **noise complaints**.
 
-If the cloud of points is flat or the correlation is near zero,  
-then events may **not** be strongly associated with noise at this spatial resolution.
-""")
+# If the cloud of points is flat or the correlation is near zero,  
+# then events may **not** be strongly associated with noise at this spatial resolution.
+# """)

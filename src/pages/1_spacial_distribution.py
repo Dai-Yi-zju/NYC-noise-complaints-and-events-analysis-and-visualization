@@ -181,3 +181,6 @@ if "Street Name" in filtered_df.columns:
         st.altair_chart(street_chart, use_container_width=True)
     else:
         st.info("No street-level information after filtering.")
+
+st.markdown("---")
+st.subheader("📝 Takeaways")
