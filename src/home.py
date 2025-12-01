@@ -46,6 +46,10 @@ if not os.path.exists("data/event.parquet"):
 else:
     df_event = pd.read_parquet("data/event.parquet")
 
+if not os.path.exists("data/event_with_location.parquet"):
+    df_event_with_location = pd.read_parquet("https://drive.google.com/uc?export=download&id=1IGt7AitLlZbQk3s04M4ji6u4hI0WJPl-")
+    df_event_with_location.to_parquet("data/event_with_location.parquet", index=False)
+
 
 st.markdown("---")
 df_noise = pd.read_parquet("data/noise.parquet")
