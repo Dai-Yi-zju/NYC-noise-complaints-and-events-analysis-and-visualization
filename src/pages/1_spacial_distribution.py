@@ -182,5 +182,3 @@ if "Street Name" in filtered_df.columns:
     else:
         st.info("No street-level information after filtering.")
 
-st.markdown("---")
-st.subheader("📝 Takeaways")

@@ -17,6 +17,8 @@ The model incorporates:
 - **Seasonality** (month sine/cosine)
 - **Long-term trend** (normalized year)
 - **Weekday effects**
+            
+Note that events are not included as predictors here due to their limited explanatory power illustrated in previous analyses.
 """)
 
 df = pd.read_parquet("data/daily_event_noise.parquet")

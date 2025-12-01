@@ -10,14 +10,21 @@ st.header("🧩 Temporal Relationship Between Noise Complaints and Events")
 
 st.markdown(
 """
-From the previous analyses, we observed that the number of **NYC permitted events** don't appear to influence the number of **311 noise complaints**.
-This page investigates whether this is True on a **spatial level**. 
-            
-We:
-- Aggregate both datasets onto small **lat/lon grid cells**
-- Count how many **noise complaints** and **events** fall into each cell
-- Visualize them on a map and with a scatter plot to see if **more events → more noise**
-""")
+Previous statistical pages showed that **`event_count` had almost no effect** on daily noise complaints:
+its regression coefficient was tiny and often not statistically significant. This is likely because:
+
+- Daily noise is dominated by strong **temporal patterns** (weekday, month, year).  
+- Event counts are relatively **small in magnitude** compared to noise.  
+- `event_count` is **highly collinear** with seasonal and behavioral features.
+
+Here we zoom into a **micro-scale spatio-temporal view**:
+
+- Aggregate noise complaints and events into small **lat/lon grid cells**  
+- Use a common date range for both datasets  
+- Keep only cells where **noise and events actually co-exist**  
+- Check whether locations with more events also tend to have more noise
+"""
+)
 
 @st.cache_data(show_spinner=False)
 def load_noise():
@@ -37,7 +44,6 @@ df_event = load_events()
 
 min_date_noise = df_noise["Created Date"].min()
 max_date_noise = df_noise["Created Date"].max()
-
 min_date_event = df_event["Start Date/Time"].min()
 max_date_event = df_event["Start Date/Time"].max()
 
@@ -118,151 +124,105 @@ grid = pd.merge(
     how="outer",
 ).fillna(0)
 
-grid = grid[(grid["noise_count"] > 0) | (grid["event_count"] > 0)].copy()
+grid = grid[(grid["noise_count"] > 0) & (grid["event_count"] > 0)].copy()
 
 if grid.empty:
-    st.info("No spatial data available for the selected filters.")
-else:
-    grid["lat"] = grid["lat_bin"]
-    grid["lon"] = grid["lon_bin"]
+    st.info("No grid cells where events and noise complaints overlap under the current filters.")
+    st.stop()
 
-    st.markdown("---")
-    st.subheader("🗺️ Map display filters")
-
-    col_a, col_b = st.columns(2)
-
-    max_event_for_slider = int(grid["event_count"].max())
-    max_noise_for_slider = int(grid["noise_count"].max())
-
-    with col_a:
-        min_events_for_map = st.slider(
-            "Minimum events per grid cell (for map)",
-            min_value=0,
-            max_value=max_event_for_slider if max_event_for_slider > 0 else 0,
-            value=1 if max_event_for_slider >= 1 else 0,
-            step=1,
-            help="Hide cells with very few events so high-event areas stand out.",
-        )
-
-    with col_b:
-        min_noise_for_map = st.slider(
-            "Minimum noise complaints per grid cell (for map)",
-            min_value=0,
-            max_value=max_noise_for_slider if max_noise_for_slider > 0 else 0,
-            value=0,
-            step=1,
-            help="Optionally hide cells with very few noise complaints.",
-        )
-
-    grid_vis = grid[
-        (grid["event_count"] >= min_events_for_map)
-        & (grid["noise_count"] >= min_noise_for_map)
-    ].copy()
-
-    st.subheader("🗺️ Map: Noise Complaints vs Events by Location Grid")
-    st.markdown("""
-Each point represents a small **lat/lon grid cell**:
-
-- **Point size** ∝ number of noise complaints  
-- **Point color** ∝ number of events  
-
-Use the sliders above to focus on high-activity areas.
-""")
-
-    if grid_vis.empty:
-        st.info("No cells remain after applying the map display filters.")
-    else:
-        max_noise = grid_vis["noise_count"].max()
-        if max_noise > 0:
-            grid_vis["size_scaled"] = np.sqrt(grid_vis["noise_count"] / max_noise) * 40.0
-        else:
-            grid_vis["size_scaled"] = 10.0
-
-        max_event = grid_vis["event_count"].max()
-        blue_rgb = (0, 191, 255)
-        orange_rgb = (255, 140, 0)
-
-        def event_to_color(c: float):
-            if max_event <= 0:
-                return [180, 180, 180, 180]
-            t = c / max_event
-            r = int(blue_rgb[0] + (orange_rgb[0] - blue_rgb[0]) * t)
-            g = int(blue_rgb[1] + (orange_rgb[1] - blue_rgb[1]) * t)
-            b = int(blue_rgb[2] + (orange_rgb[2] - blue_rgb[2]) * t)
-            return [r, g, b, 200]
-
-        grid_vis["color"] = grid_vis["event_count"].astype(float).apply(event_to_color)
-
-        map_df = grid_vis.rename(
-            columns={"lat": "lat", "lon": "lon", "size_scaled": "size"}
-        )[["lat", "lon", "size", "color"]]
-
-        st.map(
-            map_df,
-            latitude="lat",
-            longitude="lon",
-            size="size",
-            color="color",
-        )
-
-        st.caption(
-            f"Grid cells (after map filters): {grid_vis.shape[0]} | "
-            f"Noise complaints in date range: {int(noise_f.shape[0]):,} | "
-            f"Events in date range: {int(event_f.shape[0]):,} | "
-            f"Event type: {'All' if event_type_sel == '(All event types)' else event_type_sel}"
-        )
+grid["lat"] = grid["lat_bin"]
+grid["lon"] = grid["lon_bin"]
 
 st.markdown("---")
-st.subheader("📈 Scatter: Do Areas with More Events Have More Noise?")
+st.subheader("🗺️ Map: Overlapping Noise Complaints and Events")
 
-if grid.empty:
-    st.info("No grid cells available for correlation under the current filters.")
+max_noise = float(grid["noise_count"].max())
+min_noise = float(grid["noise_count"].min())
+max_event = float(grid["event_count"].max())
+
+blue_rgb = (0, 191, 255)
+orange_rgb = (255, 140, 0)
+
+def event_to_color(c: float):
+    if max_event <= 0:
+        return [180, 180, 180, 120]
+
+    t = (c / max_event) ** 0.6
+    r = int(blue_rgb[0] + (orange_rgb[0] - blue_rgb[0]) * t)
+    g = int(blue_rgb[1] + (orange_rgb[1] - blue_rgb[1]) * t)
+    b = int(blue_rgb[2] + (orange_rgb[2] - blue_rgb[2]) * t)
+    alpha = int(120 + 100 * t)
+    return [r, g, b, alpha]
+
+grid_for_map = grid.sort_values("event_count").copy()
+
+grid_for_map["color"] = grid_for_map["event_count"].astype(float).apply(event_to_color)
+
+if max_noise > min_noise:
+    grid_for_map["size"] = 500.0 + (grid_for_map["noise_count"] - min_noise) / (
+        max_noise - min_noise
+    ) * 500.0
 else:
-    grid_corr = grid.copy()
-    grid_corr["noise_count"] = grid_corr["noise_count"].astype(float)
-    grid_corr["event_count"] = grid_corr["event_count"].astype(float)
+    grid_for_map["size"] = 5000.0
 
-    if grid_corr["event_count"].sum() == 0:
-        st.info("There are no events in the selected range/type, so correlation is not meaningful.")
-    elif grid_corr.shape[0] < 2:
-        st.info("Not enough grid cells to compute a meaningful correlation.")
-    else:
-        corr = grid_corr[["noise_count", "event_count"]].corr().iloc[0, 1]
-        st.write(
-            f"**Pearson correlation between noise_count and event_count (per grid cell):** `{corr:.3f}`"
+map_df = grid_for_map[["lat", "lon", "size", "color"]]
+
+st.map(
+    map_df,
+    latitude="lat",
+    longitude="lon",
+    size="size",
+    color="color",
+)
+
+st.caption(
+    f"Grid cells with both events and noise: {grid.shape[0]} | "
+    f"Noise complaints in date range: {int(noise_f.shape[0]):,} | "
+    f"Events in date range: {int(event_f.shape[0]):,} | "
+    f"Event type: {'All' if event_type_sel == '(All event types)' else event_type_sel}"
+)
+
+st.markdown("From this graph, we can see that while some areas with more events (warmer colors) also have more noise complaints (larger points). However, this is not a significant trend across most locations.")
+
+
+st.markdown("---")
+st.subheader("📈 Scatter: Do Busy Event Areas Have More Noise?")
+
+grid_corr = grid.copy()
+grid_corr["noise_count"] = grid_corr["noise_count"].astype(float)
+grid_corr["event_count"] = grid_corr["event_count"].astype(float)
+
+if grid_corr.shape[0] < 2:
+    st.info("Not enough overlapping grid cells to compute a meaningful correlation.")
+else:
+    corr = grid_corr[["noise_count", "event_count"]].corr().iloc[0, 1]
+    st.write(
+        f"**Pearson correlation between noise_count and event_count (per overlapping grid cell):** `{corr:.3f}`"
+    )
+
+    scatter = (
+        alt.Chart(grid_corr)
+        .mark_circle(opacity=0.7)
+        .encode(
+            x=alt.X("event_count:Q", title="Events per grid cell"),
+            y=alt.Y("noise_count:Q", title="Noise complaints per grid cell"),
+            size=alt.Size("noise_count:Q", title="Noise complaints", legend=None),
+            color=alt.Color(
+                "event_count:Q",
+                title="Events",
+                scale=alt.Scale(scheme="blueorange"),
+            ),
+            tooltip=[
+                alt.Tooltip("event_count:Q", title="Events"),
+                alt.Tooltip("noise_count:Q", title="Noise complaints"),
+                alt.Tooltip("lat_bin:Q", title="Lat (binned)"),
+                alt.Tooltip("lon_bin:Q", title="Lon (binned)"),
+            ],
         )
-
-        scatter = (
-            alt.Chart(grid_corr)
-            .mark_circle(opacity=0.7)
-            .encode(
-                x=alt.X("event_count:Q", title="Events per grid cell"),
-                y=alt.Y("noise_count:Q", title="Noise complaints per grid cell"),
-                size=alt.Size("noise_count:Q", title="Noise complaints", legend=None),
-                color=alt.Color(
-                    "event_count:Q",
-                    title="Events",
-                    scale=alt.Scale(scheme="blueorange"),
-                ),
-                tooltip=[
-                    alt.Tooltip("event_count:Q", title="Events"),
-                    alt.Tooltip("noise_count:Q", title="Noise complaints"),
-                    alt.Tooltip("lat_bin:Q", title="Lat (binned)"),
-                    alt.Tooltip("lon_bin:Q", title="Lon (binned)"),
-                ],
-            )
-            .properties(
-                height=380,
-                title="Grid-level relationship between events and noise complaints",
-            )
+        .properties(
+            height=380,
+            title="Grid-level relationship between events and noise (overlapping cells only)",
         )
+    )
 
-        st.altair_chart(scatter, use_container_width=True)
-
-#         st.markdown("""
-# If the points tend to rise from **bottom-left** to **top-right** and the correlation is positive,  
-# it suggests that areas with more **events** also tend to have more **noise complaints**.
-
-# If the cloud of points is flat or the correlation is near zero,  
-# then events may **not** be strongly associated with noise at this spatial resolution.
-# """)
+    st.altair_chart(scatter, use_container_width=True)

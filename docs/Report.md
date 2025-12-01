@@ -25,3 +25,12 @@ This project aims to construct an interactive visualization dashboard using Stre
 ## Discussion
 
 ## Future Work
+
+A potential next step is to improve how we align events with complaints. Right now, we only match them by day, but matching at the **hour level** would help us see whether noise spikes happen during the actual period of an event. This finer alignment could reveal effects that are currently obscured.
+
+Another useful extension is to break down events by **type, duration, and scale**. A film shoot, a farmers market, and a marathon race probably have different noise impacts. Adding information such as street closures or estimated attendance would help us understand which kinds of events matter most.
+
+Additionally, adding **contextual variables**, like temperature, rainfall, holidays, or major city celebrations, would also help explain daily noise fluctuations. These factors could be included as control variables in the models to isolate the effect of events more clearly.
+
+Finally, the dashboard could include more **predictive features**. Right now, we only implemented a basic linear regression model. More advanced models, such as random forests or gradient boosting, could be explored to improve prediction accuracy. Besides predicting the number of complaints in some date, we could also predict the likelihood of noise spikes occurring on different times and locations based on upcoming events.
+
