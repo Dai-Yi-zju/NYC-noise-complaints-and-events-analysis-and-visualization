@@ -18,11 +18,10 @@ This project aims to construct an interactive visualization dashboard using Stre
 
 ## Related Work
 
-First, we performed basic data cleaning, standardization of format, and filtering. For the event data, we changed the start and end times into `datetime` format. We set filtering criteria based on the earliest and latest times in the dataset, keeping only records occurring within a certain range. Then we removed all missing values. The cleaned data was reindexed and saved as Parquet using Snappy compression format. For the noise data, we also performed similar processing and analyzed the distribution of fields such as complaint type, location category, and city. Considering the needs of subsequent analysis, we selected core fields, including complaint type, latitude and longitude, and administrative division, and got a parquet file.
 
 ## Methods
 
-First, we did basic 
+First, we performed basic data cleaning, standardization of format, and filtering. For the event data, we changed the start and end times into `datetime` format. We set filtering criteria based on the earliest and latest times in the dataset, keeping only records occurring within a certain range. Then we removed all missing values. The cleaned data was reindexed and saved as Parquet using Snappy compression format. For the noise data, we also performed similar processing and analyzed the distribution of fields such as complaint type, location category, and city. Considering the needs of subsequent analysis, we selected core fields, including complaint type, latitude and longitude, and administrative division, and got a parquet file.
 
 ## Results
 
