@@ -421,7 +421,7 @@ band_ci = (
     alt.Chart(plot_df)
     .mark_area(color=BRIGHT_BLUE, opacity=0.25)
     .encode(
-        x="date:T",
+        x=alt.X("date:T", title="Date", axis=alt.Axis(format="%b %d", labelAngle=-45)),
         y="lower:Q",
         y2="upper:Q",
     )
@@ -431,9 +431,9 @@ line_pred = (
     alt.Chart(plot_df)
     .mark_line(color=BRIGHT_ORANGE)
     .encode(
-        x="date:T",
+        x=alt.X("date:T", title="Date", axis=alt.Axis(format="%b %d", labelAngle=-45)),
         y="pred:Q",
-        tooltip=["date:T", "pred:Q"],
+        tooltip=[alt.Tooltip("date:T", format="%B %d, %Y"), "pred:Q"],
     )
     .properties(width=700, height=350)
 )

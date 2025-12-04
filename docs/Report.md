@@ -67,7 +67,69 @@ We construct a multi-page Streamlit demo using Altair to support interactive exp
 
 ## Results
 
+### Temporal Distribution Patterns
+
+To address research questions 1, we analyzed noise complaint distributions across different temporal dimensions. The results from 2024 are shown in Figures 1a and 1b. Hourly analysis reveals clear peaks during evening and nighttime hours. This pattern reflects urban residents' increased sensitivity to noise during rest periods. Weekday versus weekend analysis demonstrates that weekends consistently generate more complaints than weekdays, with Saturday and Sunday showing elevated levels. Day-of-week patterns show a gradual increase from Monday through Friday, peaking on weekends. Monthly trends exhibit strong seasonal variation, with summer months (June-August) showing the highest complaint volumes, likely due to increased outdoor activities and open windows during warmer weather (Figure 1b).
+
+![Temporal Distribution Part 1](../img/final_report/p2_1.png)
+
+*Figure 1a: Hourly trend and weekday/weekend comparison of noise complaints.*
+
+![Temporal Distribution Part 2](../img/final_report/p2_2.png)
+
+*Figure 1b: Day-of-week pattern and monthly seasonal trends of noise complaints.*
+
+### Spatial Distribution Patterns
+
+Addressing research question 4, spatial analysis reveals significant geographic concentration of noise complaints. Interactive mapping shows ZIP code hotspots across NYC, with certain areas accounting for disproportionately high complaint volumes. Borough-level analysis shows uneven distribution across the five boroughs, with some administrative districts experiencing substantially higher complaint rates. The top 10 ZIP codes by complaint volume highlight persistent hotspots, while street-level aggregation identifies specific corridors where noise complaints cluster, suggesting that local urban characteristics—such as commercial density, residential zoning, or transportation infrastructure—may play a more significant role than city-wide events (Figure 2).
+
+![Spatial Distribution](../img/final_report/p1.png)
+
+*Figure 2: Spatial distribution of noise complaints showing ZIP code hotspots, borough shares, top ZIP codes, and most reported streets.*
+
+### Event Patterns
+
+Analysis of permitted events reveals their own distinct temporal structure. The top event types include Farmers Market, Block Party, Sidewalk Sale, and various cultural activities. Events cluster on weekends and during daytime hours (8-10 AM peak), with certain event types occurring more frequently during specific seasons. The monthly event trend shows temporal patterns that partially overlap with noise complaint patterns, yet the relationship between events and complaints requires deeper statistical investigation (Figure 3).
+
+![Event Patterns Part 1](../img/final_report/p3_1.png)
+
+*Figure 3a: Top event types and events by start hour.*
+
+![Event Patterns Part 2](../img/final_report/p3_2.png)
+
+*Figure 3b: Events by day of week and monthly event trend over time.*
+
+### Event-Noise Relationship
+
+To answer research questions 5-6, we examined the relationship between permitted events and noise complaints using multiple approaches. OLS regression analysis on daily-level data shows that event frequency has a statistically insignificant and practically negligible coefficient (p > 0.05), while weekend effects and seasonal patterns dominate variation in daily noise complaints. The regression model reveals that Saturday/Sunday and monthly seasonal features have the largest, most significant coefficients, indicating that human activity patterns strongly drive daily noise complaint volumes. SHAP value analysis confirms that temporal features contribute far more to model predictions than event counts. The model also shows a clear upward trend, with the positive and significant year coefficient indicating that noise complaints have been rising steadily over time (Figure 4).
+
+![Factor Analysis](../img/final_report/p4.png)
+
+*Figure 4: Correlation heatmap, regression coefficients, feature significance, and SHAP values showing weak association between events and noise complaints.*
+
+Micro-scale spatiotemporal matching, aggregating both datasets into fine-grained grid cells (approximately 111m × 89m at default precision), reveals very weak correlations (typically r < 0.1) between event density and noise complaint density at the grid-cell level. Visual inspection of spatial maps and scatter plots shows that high-noise areas often occur independently of event locations, and areas with high event density do not consistently exhibit elevated noise complaint rates (Figure 5). This suggests that permitted events are not a major driver of noise complaints, even at fine spatial scales.
+
+![Noise-Event Spatial Relationship](../img/final_report/p5.png)
+
+*Figure 5: Spatial map and scatter plot showing weak correlation between event density and noise complaint density at grid-cell level.*
+
+### Prediction Model Performance
+
+Our log-linear prediction model demonstrates that temporal patterns alone can effectively forecast daily noise complaint levels. The baseline model, using only seasonal features, weekday effects, and long-term trends, achieves R² ≈ 0.65. An improved model incorporating lag features (previous day, same day last week) and moving averages (7-day and 30-day) shows enhanced accuracy (R² ≈ 0.75), with reduced mean absolute error and root mean squared error. Prediction intervals capture most of the variation in daily noise complaints, and the forecast visualization demonstrates that cyclical temporal characteristics explain noise fluctuations well without requiring event variables (Figure 6).
+
+![Noise Predictor](../img/final_report/p6.png)
+
+*Figure 6: Model performance comparison, actual vs predicted values, and 30-day forecast showing effective prediction using temporal patterns alone.*
+
 ## Discussion
+
+The most significant finding is that permitted public events do not meaningfully contribute to daily noise complaint volumes in New York City, challenging the initial hypothesis that city-sanctioned events would be a major source of noise-related complaints. Instead, noise complaints are primarily driven by fundamental temporal rhythms—weekend versus weekday patterns, seasonal cycles, and long-term trends—rather than discrete event occurrences.
+
+The dominance of temporal patterns suggests that noise complaints reflect broader urban behavioral patterns rather than specific event-driven disruptions. The strong weekend effect indicates that residents are more sensitive to noise during leisure periods, possibly due to different expectations about quiet hours. Seasonal variations, particularly the summer peak, likely reflect both increased outdoor activities and the practical reality that open windows during warm weather expose residents to more ambient noise.
+
+From a policy perspective, these findings suggest that noise management strategies should focus on addressing baseline temporal patterns rather than restricting permitted events. Enhanced noise mitigation during weekends and summer months, or targeted outreach in high-complaint ZIP codes, may be more effective than event-specific regulations. The weak correlation between events and complaints also implies that current event permitting processes are not creating significant noise problems, supporting the maintenance or expansion of public event programming as a valuable component of urban cultural life.
+
+However, several limitations should be acknowledged. Daily-level aggregation may obscure hour-level effects where events could have immediate but short-lived impacts. Additionally, we analyzed all event types together; certain high-impact event categories might show different relationships if examined separately. Future work incorporating event type, duration, and scale could provide more nuanced insights.
 
 ## Future Work
 
