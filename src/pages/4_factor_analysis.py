@@ -5,6 +5,8 @@ import altair as alt
 import statsmodels.api as sm
 from statsmodels.stats.stattools import durbin_watson
 from datetime import timedelta
+import shap
+import matplotlib.pyplot as plt
 
 BRIGHT_BLUE = "#00BFFF"
 BRIGHT_ORANGE = "#FF8C00"
@@ -70,7 +72,6 @@ st.caption(
     f"From {start_d.isoformat()} to {end_d.isoformat()}"
 )
 
-# ===================== Correlation =====================
 st.markdown("---")
 st.subheader("📊 Correlation Analysis (Filtered Window)")
 
@@ -113,7 +114,6 @@ chart_corr = (
 
 st.altair_chart(chart_corr, use_container_width=True)
 
-# ===================== OLS =====================
 st.markdown("---")
 st.subheader("🧮 OLS Regression: Factors Associated with Noise Complaints")
 
@@ -122,16 +122,6 @@ feature_cols = ["event_count", "month_sin", "month_cos", "year"] + [
 ]
 
 available_cols = [col for col in feature_cols if col in df_f.columns]
-missing_cols = [col for col in feature_cols if col not in df_f.columns]
-if missing_cols:
-    st.warning(f"Warning: The following features are missing from the data: {missing_cols}")
-
-for col in available_cols:
-    if col in df_f.columns:
-        if df_f[col].nunique() <= 1:
-            st.warning(f"Warning: '{col}' has no variance (constant value) and may be dropped from the model.")
-        elif df_f[col].isna().all():
-            st.warning(f"Warning: '{col}' is all NaN and will be dropped from the model.")
 
 X = df_f[available_cols].copy().astype(float)
 y = df_f["noise_count"].copy().astype(float)
@@ -140,13 +130,6 @@ valid_idx = X.index[X.notna().all(axis=1) & y.notna()]
 X = X.loc[valid_idx]
 y = y.loc[valid_idx]
 
-if "event_count" not in X.columns:
-    st.error("Error: 'event_count' column is missing from the data. Cannot proceed with regression.")
-    st.stop()
-
-if X["event_count"].nunique() <= 1:
-    st.warning("⚠️ 'event_count' has no variance (all values are the same). The coefficient may be undefined or zero.")
-
 X = sm.add_constant(X)
 model = sm.OLS(y, X).fit()
 
@@ -154,8 +137,6 @@ with st.expander("🔍 Model Diagnostics", expanded=False):
     st.write(f"**Features included in model:** {list(X.columns)}")
     st.write(f"**Number of observations:** {len(X):,}")
     st.write("**Note:** `weekday_Friday` is not included because it serves as the reference category. All other weekday coefficients are interpreted relative to Friday.")
-    if "event_count" not in X.columns:
-        st.error("'event_count' is NOT in the model features!")
 
 st.subheader("1️⃣ Coefficient Plot")
 
@@ -198,7 +179,6 @@ chart_coef = (
 
 st.altair_chart(chart_coef, use_container_width=True)
 
-# ===================== Significance =====================
 st.markdown("---")
 st.subheader("2️⃣ Feature Statistical Significance")
 
@@ -239,6 +219,68 @@ if "event_count" in coef_df["feature"].values:
     st.caption(f"💡 event_count: coefficient = {event_row['coef']:.6f}, p-value = {event_row['pvalue']:.6f}, -log10(p) = {event_row['neg_log_p']:.3f}")
 
 st.altair_chart(chart_p + threshold_line, use_container_width=True)
+
+st.markdown("---")
+st.subheader("3️⃣ Feature Importance (SHAP Values)")
+
+
+X_shap = X.drop(columns=['const']) if 'const' in X.columns else X
+feature_names = X_shap.columns.tolist()
+coefficients = model.params[feature_names].values
+feature_means = X_shap.mean().values
+
+max_samples = 500
+if len(X_shap) > max_samples:
+    sample_idx = np.random.choice(len(X_shap), max_samples, replace=False)
+    X_sample = X_shap.iloc[sample_idx]
+    st.caption(f"Note: SHAP values calculated on {max_samples} randomly sampled observations for performance.")
+else:
+    X_sample = X_shap
+
+shap_values = (X_sample.values - feature_means) * coefficients
+
+mean_abs_shap = np.abs(shap_values).mean(axis=0)
+
+shap_importance_df = pd.DataFrame({
+    'feature': feature_names,
+    'mean_abs_shap': mean_abs_shap
+}).sort_values('mean_abs_shap', ascending=False)
+
+shap_chart = (
+    alt.Chart(shap_importance_df)
+    .mark_bar(color=BRIGHT_BLUE)
+    .encode(
+        x=alt.X('mean_abs_shap:Q', title='Mean SHAP Value'),
+        y=alt.Y('feature:N', sort='-x', title='Feature'),
+        tooltip=[
+            'feature',
+            alt.Tooltip('mean_abs_shap:Q', title='Mean |SHAP|', format='.3f')
+        ]
+    )
+    .properties(width=700, height=400, title='Feature Importance (Mean Absolute SHAP Values)')
+)
+
+st.altair_chart(shap_chart, use_container_width=True)
+
+st.markdown("**SHAP Summary Plot (Beeswarm):**")
+st.markdown("This plot shows how each feature value affects the model output. Each point represents one observation.")
+
+intercept = model.params.get('const', 0)
+base_value = intercept + (coefficients * feature_means).sum()
+
+shap_explanation = shap.Explanation(
+    values=shap_values,
+    base_values=np.full(len(X_sample), base_value),
+    data=X_sample.values,
+    feature_names=feature_names
+)
+        
+fig = plt.figure(figsize=(10, 6))
+shap.plots.beeswarm(shap_explanation, show=False, plot_size=None)
+fig.set_size_inches(10, 6)
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
 
 dw_value = durbin_watson(model.resid)
 
