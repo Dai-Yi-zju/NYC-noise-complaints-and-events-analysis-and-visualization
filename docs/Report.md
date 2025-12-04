@@ -122,6 +122,11 @@ Our log-linear prediction model demonstrates that temporal patterns alone can ef
 *Figure 6: Model performance comparison, actual vs predicted values, and 30-day forecast showing effective prediction using temporal patterns alone.*
 
 ## Discussion
+From this project, we conclude one valuable takeaway: **The patterns of noise complaints in New York City are shaped far more by underlying temporal rhythms than by the occurrence of permitted public events.** Although at first thought, we intuitively expect public events to meaningfully increase local noise levels, our analyses consistently show weak associations at both daily and local scales. Instead, temporal factors such as weekend effects and seasonal cycles remain the dominant drivers of the noise complaints. These results indicate that noise complaints mostly reflect collective urban behaviors rather than isolated disruptions from scheduled events.
+
+We design a system to integrate different urban datasets and analyze them as a whole. This helps to better investigate the relationships between different data sources and explore potential patterns. Our dashboards combined temporal analysis, spatial analysis, and fine-grained grid matching, providing an innovative method to explore whether public events affect noise complaints. What’s more, it also provides  straightforward and clear visualizations of where and when noise issues are most prominent. The user can quickly identify recurring hotspots and explore their neighborhood with immediate feedback. 
+
+Our project has its own practical value. For the individuals, they can utilize the Streamlit dashboard to explore the temporal and spatial distribution of noise in New York City.  It could be quite helpful for decision-making in house renting. City administrators can also gain some inspiration for urban governance, with the assistance of a noise predictor to forecast noise complaints. As the takeaway implies, compared to imposing additional restrictions on public events, the noise mitigation strategies may be more effective if they focus on predictable, recurring patterns. Such findings offer useful foundations for understanding how urban activity shapes residents’ noise experiences.
 
 ## Future Work
 
