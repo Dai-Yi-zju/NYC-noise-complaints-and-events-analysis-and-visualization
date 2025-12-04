@@ -121,11 +121,41 @@ feature_cols = ["event_count", "month_sin", "month_cos", "year"] + [
     c for c in df_f.columns if c.startswith("weekday_")
 ]
 
-X = df_f[feature_cols].astype(float)
-X = sm.add_constant(X)
-y = df_f["noise_count"].astype(float)
+available_cols = [col for col in feature_cols if col in df_f.columns]
+missing_cols = [col for col in feature_cols if col not in df_f.columns]
+if missing_cols:
+    st.warning(f"Warning: The following features are missing from the data: {missing_cols}")
 
+for col in available_cols:
+    if col in df_f.columns:
+        if df_f[col].nunique() <= 1:
+            st.warning(f"Warning: '{col}' has no variance (constant value) and may be dropped from the model.")
+        elif df_f[col].isna().all():
+            st.warning(f"Warning: '{col}' is all NaN and will be dropped from the model.")
+
+X = df_f[available_cols].copy().astype(float)
+y = df_f["noise_count"].copy().astype(float)
+
+valid_idx = X.index[X.notna().all(axis=1) & y.notna()]
+X = X.loc[valid_idx]
+y = y.loc[valid_idx]
+
+if "event_count" not in X.columns:
+    st.error("Error: 'event_count' column is missing from the data. Cannot proceed with regression.")
+    st.stop()
+
+if X["event_count"].nunique() <= 1:
+    st.warning("⚠️ 'event_count' has no variance (all values are the same). The coefficient may be undefined or zero.")
+
+X = sm.add_constant(X)
 model = sm.OLS(y, X).fit()
+
+with st.expander("🔍 Model Diagnostics", expanded=False):
+    st.write(f"**Features included in model:** {list(X.columns)}")
+    st.write(f"**Number of observations:** {len(X):,}")
+    st.write("**Note:** `weekday_Friday` is not included because it serves as the reference category. All other weekday coefficients are interpreted relative to Friday.")
+    if "event_count" not in X.columns:
+        st.error("'event_count' is NOT in the model features!")
 
 st.subheader("1️⃣ Coefficient Plot")
 
@@ -138,6 +168,10 @@ coef_df = pd.DataFrame(
 )
 coef_df = coef_df[coef_df["feature"] != "const"]
 coef_df["significant"] = coef_df["pvalue"] < 0.05
+
+if "event_count"  in coef_df["feature"].values:
+    event_row = coef_df[coef_df["feature"] == "event_count"].iloc[0]
+    st.caption(f"💡 event_count coefficient: {event_row['coef']:.6f}, p-value: {event_row['pvalue']:.6f}")
 
 chart_coef = (
     alt.Chart(coef_df)
@@ -199,6 +233,10 @@ threshold_line = (
     .mark_rule(color=BRIGHT_ORANGE, strokeDash=[4, 4])
     .encode(x="x:Q")
 )
+
+if "event_count" in coef_df["feature"].values:
+    event_row = coef_df[coef_df["feature"] == "event_count"].iloc[0]
+    st.caption(f"💡 event_count: coefficient = {event_row['coef']:.6f}, p-value = {event_row['pvalue']:.6f}, -log10(p) = {event_row['neg_log_p']:.3f}")
 
 st.altair_chart(chart_p + threshold_line, use_container_width=True)
 

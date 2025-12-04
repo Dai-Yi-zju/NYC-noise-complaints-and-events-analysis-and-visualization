@@ -23,7 +23,7 @@ This project explores how noise complaints in New York City relate to the cityâ€
 To run the project, please follow these steps:
 1. Clone the repository to your local machine: `git clone https://github.com/CMU-IDS-Fall-2025/final-project-f25-team666.git`.
 2. Install the required packages: `pip install -r requirements.txt`.
-3. Run the Streamlit app using the command: `streamlit run app.py`.
+3. Run the Streamlit app using the command: `streamlit run src/home.py`.
 
 
 ## Deliverables
