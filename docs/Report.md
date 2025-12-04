@@ -1,6 +1,6 @@
 # Final Project Report
 
-**Video URL**: TODO
+**Video URL**: [Project Video](https://drive.google.com/file/d/1tf6TNVhkAgoKQYfNbBaHLvKi84L9ovGG/view?usp=sharing)
 
 Short (~250 words) abstract of the concrete data science problem and how the solutions addresses the problem.
 
