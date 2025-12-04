@@ -19,7 +19,7 @@ its regression coefficient was tiny and often not statistically significant. Thi
 
 Here we zoom into a **micro-scale spatio-temporal view**:
 
-- Aggregate noise complaints and events into small **lat/lon grid cells**  
+- Aggregate noise complaints and events into small **latitude/longitude grid cells**  
 - Use a common date range for both datasets  
 - Keep only cells where **noise and events actually co-exist**  
 - Check whether locations with more events also tend to have more noise
@@ -53,7 +53,7 @@ global_max = max(max_date_noise, max_date_event)
 st.markdown("---")
 st.subheader("🔎 Filters")
 
-col1, col2, col3 = st.columns([2, 1, 1])
+col1, col2, col3 = st.columns([1, 1, 1])
 
 with col1:
     start_date, end_date = st.slider(
@@ -66,7 +66,7 @@ with col1:
 
 with col2:
     precision = st.slider(
-        "Spatial resolution (lat/lon decimals)",
+        "Spatial resolution (latitude/longitude decimals)",
         min_value=2,
         max_value=4,
         value=3,
@@ -136,9 +136,31 @@ grid["lon"] = grid["lon_bin"]
 st.markdown("---")
 st.subheader("🗺️ Map: Overlapping Noise Complaints and Events")
 
+with st.expander("ℹ️ How spatial resolution and point sizes work", expanded=False):
+    st.markdown("""
+    **Spatial Resolution (precision):**
+    - Controls how many decimal places are kept for latitude/longitude
+    - **precision=2**: ~1.1km × 0.9km grid cells (very large, fewer cells)
+    - **precision=3**: ~111m × 89m grid cells (medium, default)
+    - **precision=4**: ~11m × 9m grid cells (very small, many cells)
+    - Lower precision → larger grid cells → more data points per cell → less variation
+    
+    **Point Sizes:**
+    - Represent the **number of noise complaints** in each grid cell
+    - Size = 500 + (noise_count - min) / (max - min) × 500
+    - If all cells have the same noise_count (max = min), all points are the same size (500)
+    - This happens when spatial resolution is too low (e.g., precision=2) because large grid cells aggregate too much data
+    """)
+
 max_noise = float(grid["noise_count"].max())
 min_noise = float(grid["noise_count"].min())
 max_event = float(grid["event_count"].max())
+
+st.caption(
+    f"📊 Noise count stats: min={int(min_noise)}, max={int(max_noise)}, "
+    f"unique values={grid['noise_count'].nunique()}, "
+    f"grid cells={grid.shape[0]}"
+)
 
 blue_rgb = (0, 191, 255)
 orange_rgb = (255, 140, 0)
@@ -163,7 +185,7 @@ if max_noise > min_noise:
         max_noise - min_noise
     ) * 500.0
 else:
-    grid_for_map["size"] = 5000.0
+    grid_for_map["size"] = 500.0
 
 map_df = grid_for_map[["lat", "lon", "size", "color"]]
 
@@ -179,7 +201,8 @@ st.caption(
     f"Grid cells with both events and noise: {grid.shape[0]} | "
     f"Noise complaints in date range: {int(noise_f.shape[0]):,} | "
     f"Events in date range: {int(event_f.shape[0]):,} | "
-    f"Event type: {'All' if event_type_sel == '(All event types)' else event_type_sel}"
+    f"Event type: {'All' if event_type_sel == '(All event types)' else event_type_sel} | "
+    f"Point size = noise complaints per cell | Point color = events per cell (blue→orange)"
 )
 
 st.markdown("From this graph, we can see that while some areas with more events (warmer colors) also have more noise complaints (larger points). However, this is not a significant trend across most locations.")
@@ -226,3 +249,8 @@ else:
     )
 
     st.altair_chart(scatter, use_container_width=True)
+    
+    st.markdown(
+        f"From this graph, we can see that there is a **very weak correlation (r={corr:.3f})** between events and noise complaints. Most high-noise areas occur at low event counts , while areas with many events tend to have relatively few noise complaints."
+        " This pattern also suggests that permitted events are not a major driver of noise complaints at the grid-cell level."
+    )
