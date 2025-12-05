@@ -2,7 +2,14 @@
 
 **Video URL**: [Project Video](https://drive.google.com/file/d/1tf6TNVhkAgoKQYfNbBaHLvKi84L9ovGG/view?usp=sharing)
 
-Short (~250 words) abstract of the concrete data science problem and how the solutions addresses the problem.
+## Abstract 
+This project investigates the spatiotemporal distribution of urban noise complaints and the potential relationships between permitted events and noise complaints using New York City (NYC) 311 noise complaints data and permitted events data. As we know, noise pollution is a significant issue in the governance of cities, and NYC's rich, long-term noise complaints data and extensive records of permitted events provide a strong foundation for us to investigate the relationship between the two.
+
+We first cleaned, standardized, and geolocated the two types of data quantitatively, and then constructed multidimensional features including time, space, and event categories. After that, we used aggregation analysis, hotspot mapping, micro-scale grid matching, Pearson correlation, OLS linear regression, and SHAP interpretability analysis to assess the relationship between events and noise complaints. 
+
+The results show that noise complaints are mainly driven by temporal cycles, especially weekday VS weekend behavior, monthly seasonality, and other long-term trends. However, for permitted events, despite initial expectations, permitted city events show a weak correlation with noise complaints. Maybe some local clusters exist, but no systematic city-wide effect was found. Furthermore, noise prediction models show that daily noise levels can be effectively predicted using only temporal cycles. 
+
+Finally, we constructed an interactive dashboard using Streamlit to help users explore noise complaints and event patterns from multiple dimensions. This project also revealed that noise management policies could benefit more from understanding behavioral rhythms rather than focusing only on urban events.
 
 ## Introduction
 
